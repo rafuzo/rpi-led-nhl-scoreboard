@@ -31,6 +31,30 @@ class Scene():
             'green':        (28, 122, 0)
         }
 
+    def add_league_badge_to_image(self, image_draw, location=(0, 0)):
+        """ Adds a single character league badge to an image.
+        Only applies to leagues that define a LEAGUE_BADGE. Needed where team logos alone don't identify the league,
+        e.g., NCAA men's vs women's hockey, which share school logos and team abbreviations.
+
+        Args:
+            image_draw (ImageDraw): PIL ImageDraw object of the image to add the badge to.
+            location (tuple, optional): (col, row) of the top left of the badge. Defaults to (0, 0).
+        """
+
+        # Leagues that don't define a badge display nothing.
+        badge = getattr(self, 'LEAGUE_BADGE', None)
+        if not badge:
+            return
+
+        # Black backing box so the badge stays legible over whatever is behind it, usually a team logo.
+        col, row = location
+        image_draw.rectangle([(col, row), (col + 5, row + 8)], fill=self.COLOURS['black'])
+
+        # Leagues can set a badge colour. At this size 'M' and 'W' differ only by the height of the middle bar, so colour makes them easier to tell apart at a glance.
+        badge_colour = getattr(self, 'LEAGUE_BADGE_COLOUR', self.COLOURS['white'])
+        image_draw.text((col, row - 1), badge, font=self.FONTS['sm'], fill=badge_colour) # Text has some padding on the top that needs to be accounted for.
+
+
     def create_faded_image(self, image, overlay_opacity):
         """ Takes the provided image and overlay_opacity and returns the same image with a black overlay with overlay_opacity applied.
         We can't use real opacity due to RGBMatrix only being able to display images of type RGB on a matrix.

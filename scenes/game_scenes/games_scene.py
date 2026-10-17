@@ -68,6 +68,9 @@ class GamesScene(Scene):
         day_col = 53 if len(day) == 1 else 51
         self.draw['full'].text((day_col, 22), day, font=self.FONTS['sm'], fill=self.COLOURS['white'])
 
+        # Add the league badge, if the league defines one.
+        self.add_league_badge_to_image(self.draw['full'])
+
 
     def build_no_games_image(self, date):
         """ Builds image for when there's no games on the specified date.
@@ -84,6 +87,9 @@ class GamesScene(Scene):
         self.draw['full'].text((31, 0), 'No', font=self.FONTS['med'], fill=self.COLOURS['white'])
         self.draw['full'].text((31, 10), 'Games', font=self.FONTS['med'], fill=self.COLOURS['white'])
         self.draw['full'].text((31, 21), date.strftime('%b %-d'), font=self.FONTS['sm'], fill=self.COLOURS['white'])
+
+        # Add the league badge, if the league defines one.
+        self.add_league_badge_to_image(self.draw['full'])
 
 
     def build_game_not_started_image(self, game):
@@ -287,6 +293,10 @@ class GamesScene(Scene):
             math.floor((self.images['right'].height - home_logo.height) / 2) # Middle align hight within right image (when logo is shorter than max image height). 
         )
         self.images['right'].paste(home_logo, home_placement_in_image)
+
+        # Add the league badge, if the league defines one. Drawn into the left image so it moves with the transition animations.
+        # Col 19 of the left image lands in col 0 of the full image once the left image is pasted at its -19 offset.
+        self.add_league_badge_to_image(self.draw['left'], (19, 0))
 
 
     def add_score_to_image(self, game, overriding_team=None, colour_override=None):

@@ -41,6 +41,9 @@ class FavTeamNextGameScene(Scene):
         # First, add the team logo to the image.
         self.add_team_logo_to_image(team)
 
+        # Add the league badge, if the league defines one.
+        self.add_league_badge_to_image(self.draw['full'])
+
         # Add 'Next' and a horizontal line.
         self.draw['full'].text((36, 0), 'Next', font=self.FONTS['med_bold'], fill=self.COLOURS['white'])
         self.draw['full'].line([(34, 10), (60, 10)], fill=self.COLOURS['white'])

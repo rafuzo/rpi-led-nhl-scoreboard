@@ -22,6 +22,8 @@ class NCAAHockeyGamesScene(GamesScene):
 
         super().__init__()
         self.LEAGUE = league_abrv
+        self.LEAGUE_BADGE = 'M' if league_abrv == 'NCAAMH' else 'W' # Men's and women's teams share school logos and abbreviations, so the badge is the only way to tell the two apart on screen.
+        self.LEAGUE_BADGE_COLOUR = self.COLOURS['white'] if league_abrv == 'NCAAMH' else self.COLOURS['yellow']
 
 
     def display_scene(self):
