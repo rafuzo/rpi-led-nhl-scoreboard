@@ -8,10 +8,10 @@ scene_order:
   - nhl_fav_team_next_game
   - ncaamh_fav_team_next_game
   - ncaawh_fav_team_next_game
-  - mlb_fav_team_next_game
 #  - pwhl_fav_team_next_game
 #  - nba_fav_team_next_game
 #  - wnba_fav_team_next_game
+#  - mlb_fav_team_next_game
 
   # Today's games.
   - nhl_games
@@ -23,10 +23,10 @@ scene_order:
 #  - mlb_games
 
   # Standings.
-#  - nhl_standings
+  - nhl_standings
+  - ncaamh_standings
+  - ncaawh_standings
 #  - pwhl_standings
-#  - ncaamh_standings
-#  - ncaawh_standings
 #  - nba_standings
 #  - wnba_standings
 #  - mlb_standings
@@ -336,8 +336,8 @@ scene_settings:
 
 # Weather settings. Data comes from the free Open-Meteo API (no key needed). Set your location and preferred units.
 weather:
-  latitude: 40.71    # PLACEHOLDER - set to your location.
-  longitude: -74.01  # PLACEHOLDER - set to your location.
+  latitude: 41.59648   # Wappingers Falls, NY.
+  longitude: -73.91097 # Wappingers Falls, NY.
   units: 'imperial'  # 'imperial' or 'metric'.
 
 

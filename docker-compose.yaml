@@ -1,6 +1,7 @@
 ---
 services:
   scoreboard:
+    build: . # Build locally rather than pulling the upstream image, which doesn't include this fork's changes.
     image: ghcr.io/gidger/rpi-led-sports-scoreboard:latest
     container_name: rpi-led-sports-scoreboard
     privileged: true
